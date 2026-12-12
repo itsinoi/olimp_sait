@@ -1,0 +1,1080 @@
+
+/* =================================
+   1. БАЗОВЫЕ НАСТРОЙКИ
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #102B3A;
+    color: #ffffff;
+}
+
+/* =================================
+   2. ШАПКА САЙТА
+================================= */
+
+header {
+  margin-bottom: 16px;
+    min-height: 100px;
+    padding: 20px 7%;
+    background: #173B4D;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+header h1 span {
+    color: #38A9D6;
+}
+
+header p {
+    color: #B8D1DC;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   3. ГЛАВНЫЙ ЭКРАН
+================================= */
+
+main {
+    min-height: 360px;
+    padding: 55px 8%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            #102B3A 5%,
+            rgba(16, 18, 22, 0.85) 65%,
+            rgba(16, 18, 22, 0.35)
+        ),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600")
+        center / cover no-repeat;
+
+    border-bottom: 4px solid #55B8D5;
+}
+
+main h2 {
+    font-size: clamp(42px, 10vw, 76px);
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+main h2::first-line {
+    color: #ffffff;
+}
+
+main p {
+    max-width: 430px;
+    color: #D1E4EC;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   4. КНОПКА
+================================= */
+
+button {
+    border: none;
+    background: #38A9D6;
+    color: #ffffff;
+
+    padding: 18px 25px;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #238BB8;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   5. МОБИЛЬНАЯ ВЕРСИЯ
+================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        min-height: 90px;
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        min-height: 540px;
+        padding: 70px 6%;
+        background-position: center;
+    }
+
+    main h2 {
+        font-size: 43px;
+    }
+
+    main p {
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 18px 12px;
+    }
+}
+
+/* НАПРАВЛЕНИЯ СПОРТИВНОГО ЦЕНТРА */
+
+.directions {
+    padding: 85px 7%;
+    background: #EAF4F7;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading > p {
+    color: #238BB8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #102B3A;
+}
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.direction-card {
+    min-height: 340px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    color: white;
+}
+
+.direction-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent,
+        rgba(10, 30, 43, 0.9)
+    );
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.card-content span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #8DDCF5;
+}
+
+.card-content h3 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.card-content p {
+    color: #D5E8EF;
+    font-size: 14px;
+}
+
+
+
+.pool {
+    background-image: url("19144/pool.webp");
+}
+
+.ice {
+    background-image: url("19144/ice.webp");
+}
+
+.sport {
+    background-image: url("19144/gym.webp");
+    grid-column: 1 / -1;
+    min-height: 300px;
+}
+
+
+
+/* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ */
+
+@media (max-width: 600px) {
+    .directions {
+        padding: 60px 6%;
+    }
+
+    .direction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .direction-card {
+        min-height: 300px;
+    }
+
+    .sport {
+        grid-column: auto;
+    }
+}
+
+/* КЛИКАБЕЛЬНЫЕ КАРТОЧКИ */
+
+a.direction-card {
+    text-decoration: none;
+    color: #ffffff;
+    transition: transform 0.25s ease;
+}
+
+a.direction-card:hover {
+    transform: translateY(-5px);
+}
+
+/* УЛУЧШЕННЫЕ КАРТОЧКИ НАПРАВЛЕНИЙ */
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.direction-card {
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    overflow: hidden;
+
+    background-size: cover;
+    background-position: center;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    transition: transform 0.3s ease;
+}
+
+/* Затемнение поверх фотографий */
+
+.direction-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(10, 25, 38, 0.9),
+        rgba(10, 25, 38, 0.05)
+    );
+
+    transition: background 0.3s ease;
+}
+
+/* Эффект при наведении */
+
+.direction-card:hover {
+    transform: translateY(-6px);
+}
+
+.direction-card:hover::before {
+    background: linear-gradient(
+        to top,
+        rgba(10, 25, 38, 0.95),
+        rgba(10, 25, 38, 0.2)
+    );
+}
+
+/* Текст на фотографиях */
+
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.card-content span {
+    color: #55B8D5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.card-content h3 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.card-content p {
+    color: #E0EAF0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ФОТОГРАФИИ */
+
+.pool {
+    background-image: url("19144/pool.webp");
+}
+
+.ice {
+    background-image: url("19144/ice.webp");
+}
+
+.sport {
+    background-image: url("19144/gym.webp");
+    grid-column: 1 / -1;
+    min-height: 320px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    .direction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .direction-card {
+        min-height: 300px;
+        padding: 24px;
+    }
+
+    .sport {
+        grid-column: auto;
+    }
+
+    .card-content h3 {
+        font-size: 27px;
+    }
+}
+.direction-card {
+    border: none !important;
+    border-radius: 18px;
+    min-height: 300px;
+}
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.direction-card {
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.direction-card:active {
+    transform: scale(0.98);
+}
+/* ГОЛУБЫЕ АКЦЕНТЫ ОЛИМПА */
+
+:root {
+    --blue-dark: #102B3A;
+    --blue-main: #176B87;
+    --blue-light: #55B8D5;
+    --blue-pale: #EAF4F7;
+}
+
+.card-content span {
+    color: var(--blue-light);
+}
+
+.section-heading > p {
+    color: var(--blue-main);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.info-item h2 {
+    color: var(--blue-main);
+}
+
+.info-item a {
+    color: var(--blue-main);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.info-item a:hover {
+    color: var(--blue-light);
+}
+/* ШАПКА САЙТА ОЛИМП */
+
+header {
+    background:
+        linear-gradient(rgba(16, 43, 58, 0.55), rgba(16, 43, 58, 0.75)),
+        url("642/19218.jpg") center 45% / cover no-repeat;
+    padding: 45px 7%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    border-bottom: 3px solid #55B8D5;
+}
+    padding: 28px 7%;
+    color: #ffffff;
+    border-bottom: 3px solid #55B8D5;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+header h1 span {
+    color: #55B8D5;
+}
+
+header p {
+    color: #B9DCE8;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+/* НАВИГАЦИОННОЕ МЕНЮ */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 8px;
+    background: #102B3A;
+    border-bottom: 2px solid #55B8D5;
+}
+
+.menu a {
+    color: #EAF4F7;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border: 1px solid #55B8D5;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.menu a:hover {
+    color: #102B3A;
+    background: #55B8D5;
+    transform: translateY(-2px);
+}
+/* ИНФОРМАЦИЯ ОБ ОБЪЕКТАХ */
+
+.info-sections {
+    padding: 55px 7%;
+    background: #EAF4F7;
+}
+
+.info-item {
+    background: #ffffff;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 18px;
+    border-left: 5px solid #55B8D5;
+    box-shadow: 0 8px 25px rgba(16, 43, 58, 0.08);
+}
+
+.object-city {
+    color: #176B87;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.info-item h2 {
+    color: #102B3A;
+    margin: 12px 0;
+}
+
+.info-item h3 {
+    color: #176B87;
+    margin-top: 22px;
+}
+
+.info-item p,
+.info-item li {
+    color: #405563;
+    line-height: 1.7;
+}
+
+.info-item ul {
+    padding-left: 22px;
+}
+
+@media (max-width: 600px) {
+    .info-sections {
+        padding: 35px 5%;
+    }
+
+    .info-item {
+        padding: 22px;
+    }
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+
+/* Карточки направлений */
+
+.activity-card {
+    background: #ffffff;
+    border: 1px solid #D6E6EC;
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 5px 18px rgba(16, 43, 58, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(16, 43, 58, 0.13);
+}
+
+.activity-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.activity-content {
+    padding: 24px;
+}
+
+.activity-card h3 {
+    color: #176B87;
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.activity-card p {
+    color: #405563;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-card img {
+        height: 210px;
+    }
+}
+/* Белый фон раздела направлений */
+section.activities {
+    background: #ffffff;
+}
+/* Цвет текста в разделе направлений */
+.activities .section-heading h2 {
+    color: #102B3A;
+}
+
+.activities .section-heading p {
+    color: #176B87;
+}
+
+.activity-card h3 {
+    color: #176B87;
+}
+
+.activity-card p {
+    color: #405563;
+}
+a.activity-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+/* СТРАНИЦА ХОККЕЯ */
+
+.hockey-hero {
+    min-height: auto;
+    padding: 35px 0 0;
+    background: #102B3A;
+    margin: 0;
+  border-bottom: none;
+}
+
+.hockey-title {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(64px, 12vw, 110px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    line-height: 1.1;
+    margin: 20px 0 35px;
+    text-transform: uppercase;
+color: #102B3A;
+text-shadow: 3px 4px 0 #55B8D5;
+}
+
+.hockey-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hockey-banner img {
+    display: block;
+    width: 100%;
+    height:300 px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hockey-slogan {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 35px 15px 25px;
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(18px, 4vw, 32px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}.hockey-hero .hockey-title {
+    color: #102B3A !important;
+    -webkit-text-fill-color: #102B3A !important;
+    text-shadow: 3px 4px 0 #55B8D5 !important;
+}
+.hockey-hero .hockey-title {
+    font-family: 'RIMMA', 'Arial Black', sans-serif !important;
+    font-weight: 900;
+    font-size: clamp(64px, 12vw, 110px);
+    letter-spacing: 8px;
+    color: #8EDCF2 !important;
+    -webkit-text-fill-color: #8EDCF2 !important;
+    text-shadow: none !important;
+    text-transform: uppercase;
+  white-space: normal;
+overflow-wrap: break-word;
+}
+.hockey-hero .hockey-title {
+    font-size: clamp(32px, 7vw, 76px) !important;
+    white-space: nowrap;
+  white-space: normal;
+overflow-wrap: break-word;
+}
+.schedule-title {
+    display: block;
+    width: fit-content;
+    max-width: 90%;
+    box-sizing: border-box;
+    margin: 20px auto 35px;
+    padding: 22px 55px;
+
+    border-radius: 100px;
+    border: none;
+
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.9), transparent 35%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.8), transparent 40%),
+        linear-gradient(135deg, #dff8ff, #80cce8, #eafaff);
+
+    color: #102B3A;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(30px, 7vw, 64px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+/* СТРАНИЦА РАСПИСАНИЯ */
+
+.schedule-page {
+    background: #102B3A;
+    min-height: 100vh;
+}
+
+.schedule-hero {
+    background: #102B3A;
+    border: none;
+    min-height: 420px;
+    margin: 0;
+    padding: 45px 15px 35px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.schedule-oval {
+    width: 100%;
+    max-width: 760px;
+    min-height: 125px;
+    box-sizing: border-box;
+    border-radius: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.9), transparent 35%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.8), transparent 40%),
+        linear-gradient(135deg, #176B87, #55B8D5, #A8E5F5);
+}
+
+.schedule-label {
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(18px, 4.5vw, 38px);
+    letter-spacing: 2px;
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 8px;
+    padding: 10px 18px;
+}
+
+.schedule-motto {
+    color: #A9C5D2;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 8px 0 0;
+    opacity: 0.8;
+}
+
+/* СТРАНИЦА ЦЕН */
+
+.prices-hero {
+    background: #102B3A;
+    min-height: 500px;
+    margin: 0;
+    padding: 45px 6% 35px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.price-card {
+    width: 100%;
+    max-width: 900px;
+    min-height: 115px;
+    box-sizing: border-box;
+    padding: 22px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.65), transparent 40%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.45), transparent 40%),
+        linear-gradient(135deg, #176B87, #55B8D5, #A8E5F5);
+
+    text-align: center;
+}
+
+.price-card span {
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(17px, 3.5vw, 27px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+border-radius: 8px;
+padding: 10px 18px;
+}
+
+.prices-motto {
+    color: #A9C5D2;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 12px 0 0;
+    opacity: 0.8;
+}
+
+/* СТРАНИЦА ИНФОРМАЦИИ */
+
+.info-hero {
+    background: #102B3A;
+    min-height: 500px;
+    margin: 0;
+    padding: 45px 5% 40px;
+    box-sizing: border-box;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.info-card {
+    min-height: 190px;
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.65), transparent 40%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.45), transparent 40%),
+        linear-gradient(135deg, #176B87, #55B8D5, #A8E5F5);
+    text-align: center;
+}
+
+.info-card span {
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 800;
+    line-height: 1.4;
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.info-ad-title {
+    margin: 45px 0 10px;
+    text-align: center;
+    color: #A9C5D2;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card {
+        min-height: 150px;
+    }
+}
+/* КАРТОЧКА РЕКЛАМЫ */
+
+.info-ad-card {
+    max-width: 900px;
+    margin: 45px auto 10px;
+    padding: 25px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.info-ad-card h2 {
+    color: #102B3A;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 900;
+    margin: 0 0 22px;
+}
+
+.info-ad-card img {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+.info-motto {
+    color: #A9C5D2;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 30px 0 0;
+    opacity: 0.8;
+}
+.info-ad-card h2 {
+    display: block !important;
+    color: #102B3A !important;
+    -webkit-text-fill-color: #102B3A !important;
+    background: #ffffff !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-align: center;
+    margin: 0 0 22px;
+    position: relative;
+    z-index: 2;
+}
+a.info-card {
+    text-decoration: none;
+    cursor: pointer;
+    color: inherit;
+}
+a.price-card {
+    text-decoration: none;
+    cursor: pointer;
+    color: inherit;
+}
+/* ГРУППЫ ВК */
+
+.vk-section {
+    background: #102B3A;
+    padding: 45px 5% 55px;
+    text-align: center;
+}
+
+.vk-section h2 {
+    color: #EAF4F7;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0 0 35px;
+}
+
+.vk-groups {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vk-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 20px 12px;
+    border-radius: 18px;
+    background: #EAF4F7;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.vk-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2787D9;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.vk-name {
+    color: #102B3A;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .vk-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .vk-card {
+        padding: 16px 8px;
+    }
+
+    .vk-name {
+        font-size: 13px;
+    }
+}
+/* ПОДЗАГОЛОВОК НАПРАВЛЕНИЙ */
+
+.section-heading {
+    text-align: center !important;
+    font-size: clamp(24px, 4vw, 36px) !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+    color: #176B87;
+    margin: 0 auto 15px;
+    width: 100%;
+}
